@@ -10,7 +10,7 @@
     <!-- Meta Descriptions (SEO Mandatory) -->
     <meta name="description" content="NexusAI is an enterprise-grade autonomous multi-agent intelligence copilot built with LangGraph, Qdrant vector retrieval, and Groq inference for zero-hallucination reasoning.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#070909">
 
     <!-- Deep Content Security Policy Meta Tag -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -48,23 +48,28 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','ui-sans-serif','system-ui','sans-serif'],mono:['Source Code Pro','monospace']}}}}</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     
     <style>
+        body { background: radial-gradient(900px 420px at 50% -120px, #0d0a14 0%, #000 70%) no-repeat, #000; }
+        header[role=banner] { background: rgba(0,0,0,.8); }
         .markdown-content h1, .markdown-content h2, .markdown-content h3 {
             font-weight: 700;
             color: #f8fafc;
             margin-top: 1.1rem;
             margin-bottom: 0.5rem;
         }
-        .markdown-content h2 { font-size: 1.15rem; color: #60a5fa; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; }
-        .markdown-content h3 { font-size: 1rem; color: #93c5fd; }
+        .markdown-content h2 { font-size: 1.15rem; color: #b49af0; border-bottom: 1px solid #1c1c1c; padding-bottom: 0.25rem; }
+        .markdown-content h3 { font-size: 1rem; color: #9873e3; }
         .markdown-content p {
             margin-bottom: 0.85rem;
             line-height: 1.7;
-            color: #cbd5e1;
+            color: #bbbbbb;
         }
         .markdown-content ul, .markdown-content ol {
             margin-left: 1.25rem;
@@ -74,7 +79,7 @@
         .markdown-content ol { list-style-type: decimal; }
         .markdown-content li {
             margin-bottom: 0.4rem;
-            color: #cbd5e1;
+            color: #bbbbbb;
             line-height: 1.6;
         }
         .markdown-content strong {
@@ -82,21 +87,21 @@
             font-weight: 600;
         }
         .markdown-content code {
-            background-color: #0f172a;
-            color: #38bdf8;
+            background-color: #070909;
+            color: #9fc0d2;
             padding: 0.15rem 0.35rem;
             border-radius: 0.25rem;
-            font-family: monospace;
+            font-family: 'Source Code Pro', monospace;
             font-size: 0.85em;
-            border: 1px solid #1e293b;
+            border: 1px solid #1a1a1a;
         }
         .markdown-content pre {
-            background-color: #0a0f1d;
+            background-color: #070909;
             padding: 0.85rem 1rem;
             border-radius: 0.5rem;
             overflow-x: auto;
             margin: 0.75rem 0;
-            border: 1px solid #1e293b;
+            border: 1px solid #1a1a1a;
         }
         .markdown-content pre code {
             background: transparent;
@@ -107,16 +112,16 @@
         }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col">
+<body class="bg-black text-slate-100 font-sans min-h-screen flex flex-col">
     <!-- Skip to content link for keyboard navigation -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-blue-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl focus:outline-none">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-[#8256cc] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl focus:outline-none">
         Skip to main content
     </a>
 
     <!-- Header Landmark -->
-    <header role="banner" class="bg-slate-800/90 backdrop-blur border-b border-slate-700/80 px-6 py-3.5 flex justify-between items-center sticky top-0 z-40">
+    <header role="banner" class="bg-black/80 backdrop-blur border-b border-[#1c1c1c] px-6 py-3.5 flex justify-between items-center sticky top-0 z-40">
         <div class="flex items-center space-x-3 cursor-pointer" onclick="newChat()" role="button" aria-label="NexusAI Home - Reset Chat">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30" aria-hidden="true">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#8256cc] to-[#9873e3] flex items-center justify-center text-white shadow-lg shadow-[#9873e3]/20" aria-hidden="true">
                 <svg class="w-5 h-5 text-white fill-current" viewBox="0 0 24 24">
                     <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
                 </svg>
@@ -124,17 +129,17 @@
             <div>
                 <span class="text-base font-bold tracking-tight text-white flex items-center gap-2">
                     NexusAI
-                    <span class="text-[10px] uppercase tracking-wider bg-blue-500/20 text-blue-400 border border-blue-500/30 px-1.5 py-0.5 rounded-full font-semibold">Copilot</span>
+                    <span class="text-[10px] uppercase tracking-wider bg-[#9873e3]/10 text-[#b49af0] border border-[#9873e3]/30 px-1.5 py-0.5 rounded-full font-semibold">Copilot</span>
                 </span>
                 <p class="text-xs text-slate-400">Autonomous Multi-Agent Intelligence</p>
             </div>
         </div>
         
         <nav aria-label="Main Navigation" class="flex items-center space-x-2.5">
-            <button onclick="newChat()" aria-label="Start a new chat conversation" class="text-xs bg-slate-700/80 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg text-slate-200 transition flex items-center gap-1.5 font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <button onclick="newChat()" aria-label="Start a new chat conversation" class="text-xs bg-[#151515] hover:bg-[#1b1b1b] border border-[#292929] px-3 py-1.5 rounded-lg text-slate-200 transition flex items-center gap-1.5 font-medium focus:ring-2 focus:ring-[#9873e3] focus:outline-none">
                 <i class="fa-solid fa-plus text-slate-400" aria-hidden="true"></i> New Chat
             </button>
-            <a href="/docs" target="_blank" rel="noopener noreferrer" aria-label="Open Interactive API Documentation" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-300 transition flex items-center gap-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <a href="/docs" target="_blank" rel="noopener noreferrer" aria-label="Open Interactive API Documentation" class="text-xs bg-[#080808] hover:bg-[#1b1b1b] border border-[#1c1c1c] px-3 py-1.5 rounded-lg text-slate-300 transition flex items-center gap-1.5 focus:ring-2 focus:ring-[#9873e3] focus:outline-none">
                 <i class="fa-solid fa-code text-slate-400" aria-hidden="true"></i> API Docs
             </a>
         </nav>
@@ -144,13 +149,13 @@
     <main id="main-content" role="main" class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col justify-between">
         <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4" aria-live="polite">
             <div id="welcome-hero" class="flex flex-col items-center justify-center py-20 text-center space-y-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-xl shadow-blue-500/25" aria-hidden="true">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-tr from-[#8256cc] to-[#9873e3] flex items-center justify-center text-white shadow-xl shadow-[#9873e3]/20" aria-hidden="true">
                     <svg class="w-8 h-8 text-white fill-current" viewBox="0 0 24 24">
                         <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
                     </svg>
                 </div>
                 <!-- Primary H1 tag required by SEO & Accessibility auditors -->
-                <h1 class="text-2xl font-bold tracking-tight text-white">What can I help you with today?</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-white text-balance">What can I help you with today?</h1>
                 <p class="text-sm text-slate-400 max-w-md leading-relaxed">
                     Ask me anything across software engineering, architecture, conceptual reasoning, analysis, or general conversation.
                 </p>
@@ -158,11 +163,11 @@
         </div>
 
         <!-- Query Form Landmark -->
-        <div class="mt-4 sticky bottom-4 bg-slate-800 border border-slate-700 rounded-2xl p-2 shadow-xl shadow-black/20">
+        <div class="mt-4 sticky bottom-4 bg-[#080808] border border-[#1c1c1c] rounded-xl p-2 shadow-none">
             <form id="query-form" onsubmit="ask(event)" class="flex items-center space-x-2" role="search" aria-label="Query Submission Form">
                 <label for="query-input" class="sr-only">Ask NexusAI a question</label>
                 <input id="query-input" type="text" placeholder="Ask NexusAI anything..." class="flex-1 bg-transparent px-4 py-2.5 text-sm focus:outline-none text-slate-100 placeholder-slate-400" required autofocus>
-                <button type="submit" id="btn" aria-label="Send Query" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-md shadow-blue-600/30 flex items-center gap-1.5 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+                <button type="submit" id="btn" aria-label="Send Query" class="bg-white hover:bg-[#e6e6e6] text-black px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-md shadow-[#9873e3]/20 flex items-center gap-1.5 focus:ring-2 focus:ring-[#9873e3] focus:outline-none">
                     <span>Send</span>
                     <i class="fa-solid fa-arrow-up text-xs" aria-hidden="true"></i>
                 </button>
@@ -182,12 +187,12 @@
             const chat = document.getElementById('chat-box');
             chat.innerHTML = `
                 <div id="welcome-hero" class="flex flex-col items-center justify-center py-20 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-xl shadow-blue-500/25" aria-hidden="true">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-tr from-[#8256cc] to-[#9873e3] flex items-center justify-center text-white shadow-xl shadow-[#9873e3]/20" aria-hidden="true">
                         <svg class="w-8 h-8 text-white fill-current" viewBox="0 0 24 24">
                             <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
                         </svg>
                     </div>
-                    <h1 class="text-2xl font-bold tracking-tight text-white">What can I help you with today?</h1>
+                    <h1 class="text-2xl font-bold tracking-tight text-white text-balance">What can I help you with today?</h1>
                     <p class="text-sm text-slate-400 max-w-md leading-relaxed">
                         Ask me anything across software engineering, architecture, conceptual reasoning, analysis, or general conversation.
                     </p>
@@ -210,7 +215,7 @@
             const chat = document.getElementById('chat-box');
             chat.innerHTML += `
                 <div class="flex justify-end">
-                    <div class="bg-blue-600 text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm max-w-xl shadow-md">
+                    <div class="bg-[#8256cc] text-white px-4 py-2.5 rounded-xl rounded-tr-none text-sm max-w-xl shadow-md">
                         ${q}
                     </div>
                 </div>`;
@@ -219,7 +224,7 @@
             const loadId = 'load-' + Date.now();
             chat.innerHTML += `
                 <div id="${loadId}" class="flex items-center space-x-2 text-slate-400 text-xs py-2">
-                    <i class="fa-solid fa-circle-notch fa-spin text-blue-500" aria-hidden="true"></i>
+                    <i class="fa-solid fa-circle-notch fa-spin text-[#9873e3]" aria-hidden="true"></i>
                     <span>NexusAI is thinking & synthesizing...</span>
                 </div>`;
             chat.scrollTop = chat.scrollHeight;
@@ -237,21 +242,21 @@
                 const trace = d.execution_trace.map(t => '<li class="py-0.5">• ' + t + '</li>').join('');
 
                 chat.innerHTML += `
-                    <div class="bg-slate-800 border border-slate-700/80 p-5 rounded-2xl rounded-tl-none text-sm space-y-4 shadow-md">
+                    <div class="bg-[#080808] border border-[#1c1c1c] p-5 rounded-xl rounded-tl-none text-sm space-y-4 shadow-md">
                         <div class="markdown-content">${parsedAnswer}</div>
-                        <div class="flex flex-wrap gap-2 text-xs border-t border-slate-700/80 pt-3">
-                            <span class="bg-slate-700/80 px-2 py-0.5 rounded text-slate-300">⏱️ ${d.latency_seconds}s</span>
-                            <span class="bg-slate-700/80 px-2 py-0.5 rounded text-emerald-400">🛡️ Grounded: ${d.is_grounded}</span>
-                            <span class="bg-slate-700/80 px-2 py-0.5 rounded text-blue-400">🔀 ${d.route}</span>
+                        <div class="flex flex-wrap gap-2 text-xs border-t border-[#1c1c1c] pt-3">
+                            <span class="bg-[#151515] px-2 py-0.5 rounded text-slate-300">⏱️ ${d.latency_seconds}s</span>
+                            <span class="bg-[#151515] px-2 py-0.5 rounded text-[#9fc0d2]">🛡️ Grounded: ${d.is_grounded}</span>
+                            <span class="bg-[#151515] px-2 py-0.5 rounded text-[#b49af0]">🔀 ${d.route}</span>
                         </div>
-                        <details class="text-xs bg-slate-900/60 p-2.5 rounded-lg cursor-pointer">
+                        <details class="text-xs bg-[#070909] p-2.5 rounded-lg cursor-pointer">
                             <summary class="text-slate-400 font-medium hover:text-slate-300">Agent Execution Trace (${d.execution_trace.length} steps)</summary>
                             <ul class="mt-2 pl-2 text-slate-400 space-y-0.5">${trace}</ul>
                         </details>
                     </div>`;
             } catch(err) {
                 document.getElementById(loadId).remove();
-                chat.innerHTML += '<div class="text-red-400 text-xs">Error: ' + err + '</div>';
+                chat.innerHTML += '<div class="text-[#cc7059] text-xs">Error: ' + err + '</div>';
             }
             chat.scrollTop = chat.scrollHeight;
         }
