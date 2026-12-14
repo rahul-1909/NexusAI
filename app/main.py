@@ -137,7 +137,7 @@ def _page(filename: str):
     if os.path.exists(page_file):
         response = FileResponse(page_file)
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
-        response.headers["Cache-Control"] = "public, max-age=3600"
+        response.headers["Cache-Control"] = "no-cache"
         return response
     return None
 
@@ -158,7 +158,7 @@ def serve_frontend():
     if os.path.exists(index_file):
         response = FileResponse(index_file)
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
-        response.headers["Cache-Control"] = "public, max-age=3600"
+        response.headers["Cache-Control"] = "no-cache"
         return response
     return {"message": "NexusAI API is running. Visit /docs for Swagger UI."}
 
