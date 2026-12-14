@@ -1220,6 +1220,99 @@
         opacity: 1 !important;
       }
     }
+
+    /* ===== Layout cleanup: one container width, one section rhythm, one type scale ===== */
+    :root { --wrap: 1120px; --section-y: 104px; }
+
+    .container { max-width: calc(var(--wrap) + 88px); padding: 0 44px; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      max-width: none; height: 64px; padding: 0 max(44px, calc((100% - var(--wrap)) / 2));
+      background: rgba(0,0,0,.82); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-panel);
+    }
+    .nav-links { position: absolute; left: 50%; transform: translateX(-50%); gap: 32px; }
+
+    /* Hero: shorter, centred, one soft glow, no competing globe */
+    .hero { height: auto; min-height: 0; padding: 120px 0 112px; }
+    .hero { background-color: var(--bg-page); }
+    .hero-globe { display: none; }
+    .hero-glow { width: 640px; height: 640px; top: 50%; left: 50%; right: auto; margin: -320px 0 0 -320px;
+      background: radial-gradient(circle, rgba(152,115,227,.22) 0%, rgba(152,115,227,.06) 45%, rgba(152,115,227,0) 70%); }
+    .hero-headline { font-size: 56px; line-height: 1.08; letter-spacing: -2px; max-width: 820px; }
+    .hero-proof { max-width: 520px; margin-top: 28px; font-size: 17px; line-height: 26px; color: var(--ink-secondary); }
+    .hero-actions { margin-top: 32px; gap: 12px; }
+
+    /* Section type scale */
+    .eyebrow { font-size: 14px; line-height: 20px; color: var(--accent-violet); }
+    .section-headline { margin-top: 14px; font-size: 40px; line-height: 46px; letter-spacing: -1.2px; }
+    .section-lead { margin-top: 20px; font-size: 18px; line-height: 28px; color: var(--ink-secondary); max-width: 560px; }
+    .section-lede { margin-top: 18px; font-size: 17px; line-height: 26px; color: var(--ink-secondary); max-width: 460px; }
+    .bullet-list li { font-size: 15px; line-height: 22px; }
+
+    /* Section spacing */
+    .workflow-section { padding: var(--section-y) 0 0; }
+    .benchmark-section { padding: var(--section-y) 0 0; }
+    .resilience-section, .deployment-section { padding: var(--section-y) 0 0; }
+    .closing-section { padding: var(--section-y) 0 var(--section-y); }
+    .workflow-header, .benchmark-header { align-items: center; text-align: center; }
+    .workflow-header .section-headline, .benchmark-header .section-headline { max-width: 720px; }
+    .benchmark-header .section-lead, .workflow-header .section-lead { margin-left: auto; margin-right: auto; }
+    .workflow-band { margin-top: 56px; height: 280px; }
+
+    /* Two-column rows share one grid */
+    .split-row { margin-top: 96px; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .benchmark-split { margin-top: 80px; }
+    .resilience-section, .deployment-section { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .split-copy .pill, .resilience-copy .pill, .deployment-copy .pill { margin-top: 28px; }
+    .deployment-copy .bullet-list { margin-top: 24px; }
+    .deployment-copy .section-lead { line-height: 28px; }
+
+    .code-panel { max-width: none; height: auto; padding: 24px 28px; line-height: 22px; border-radius: 10px; }
+
+    /* Pipeline steps: clean three-column rows */
+    .metrics-list { margin-top: 56px; }
+    .metric-row { min-height: 0; padding: 32px 0; grid-template-columns: 1.1fr 1.4fr; gap: 64px; align-items: start; }
+    .metric-figure { font-size: 28px; line-height: 34px; letter-spacing: -.8px; }
+    .metric-unit { font-size: 14px; margin-left: 10px; color: var(--accent-violet); letter-spacing: 0; }
+    .metric-caption { margin-top: 8px; font-size: 15px; line-height: 22px; }
+    .metric-bullets .bullet-list { max-width: none; gap: 12px; }
+    .metrics-list .metric-row:last-child { border-bottom: 1px solid var(--line-rule); }
+
+    /* Resilience: a simple ruled list */
+    .use-cases { margin-top: 0; display: flex; flex-direction: column; gap: 0; }
+    .use-case-item { padding: 18px 0; border-top: 1px solid var(--line-rule); font-size: 16px; line-height: 24px; color: var(--ink-secondary); cursor: default; }
+    .use-case-item:last-child { border-bottom: 1px solid var(--line-rule); }
+    .use-case-item.is-active { color: var(--ink-secondary); }
+
+    /* Deployment panel */
+    .cost-panel { max-width: none; height: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+    .cost-top, .cost-chips, .cost-figure, .cost-note { position: static; margin: 0; }
+    .cost-figure { font-size: 36px; line-height: 42px; }
+
+    /* Closing + footer */
+    .closing-section .section-headline { margin-top: 0; }
+    .closing-note { margin-top: 18px; font-size: 17px; line-height: 26px; }
+    .site-footer { max-width: var(--wrap); padding: 40px 0 56px; grid-template-columns: 2fr 1fr 1fr; gap: 40px; border-top-color: var(--line-panel); }
+    .footer-brand-col { min-height: 0; gap: 16px; justify-content: flex-start; }
+    .footer-brand-col .brand-wordmark { font-size: 20px; }
+
+    @media (max-width: 900px) {
+      :root { --section-y: 72px; }
+      .site-header { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 80px 0 72px; }
+      .hero-headline { font-size: 38px; letter-spacing: -1.2px; }
+      .section-headline { font-size: 30px; line-height: 36px; letter-spacing: -.8px; }
+      .split-row, .resilience-section, .deployment-section, .metric-row { grid-template-columns: 1fr; gap: 28px; }
+      .split-row { margin-top: 64px; }
+      .container { padding: 0 20px; }
+      .workflow-band { overflow-x: auto; justify-content: flex-start; }
+      .workflow-diagram { min-width: 820px; transform: none; }
+      .site-footer { padding: 32px 20px 40px; grid-template-columns: 1fr 1fr; }
+      .footer-brand-col { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -1371,7 +1464,7 @@
         <div class="code-panel" data-observe="fade">
           <div class="code-line"><span class="ln">1</span><span><span class="c-kw">curl</span> -X POST /api/v1/query \</span></div>
           <div class="code-line"><span class="ln">2</span><span>  -H <span class="c-str">"Content-Type: application/json"</span> \</span></div>
-          <div class="code-line"><span class="ln">3</span><span>  -d <span class="c-str">'{"query": "How does the engine prevent hallucinations?"}'</span></span></div>
+          <div class="code-line"><span class="ln">3</span><span>  -d <span class="c-str">'{"query": "What is Corrective RAG?"}'</span></span></div>
           <div class="code-line"><span class="ln">4</span><span></span></div>
           <div class="code-line c-fade"><span class="ln">5</span><span>// Response fields</span></div>
           <div class="code-line c-fade"><span class="ln">6</span><span>// answer, route, is_grounded, sources,</span></div>
