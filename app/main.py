@@ -30,8 +30,8 @@ async def add_security_headers(request: Request, call_next):
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
         "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; "
-        "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
-        "font-src 'self' https://cdnjs.cloudflare.com data:; "
+        "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
+        "font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com data:; "
         "img-src 'self' data: https:; "
         "connect-src 'self'; "
         "object-src 'none'; "
@@ -117,6 +117,11 @@ def sitemap_xml():
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://multi-agent-autonomous-rag-engine.onrender.com/app</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://multi-agent-autonomous-rag-engine.onrender.com/docs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -127,8 +132,28 @@ def sitemap_xml():
 # --- ROOT FRONTEND ---
 
 
+def _page(filename: str):
+    page_file = os.path.join(static_dir, filename)
+    if os.path.exists(page_file):
+        response = FileResponse(page_file)
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+        response.headers["Cache-Control"] = "public, max-age=3600"
+        return response
+    return None
+
+
+@app.get("/app", tags=["Frontend"])
+def serve_copilot():
+    """The chat copilot."""
+    return _page("index.html") or {"message": "Copilot UI not found. Visit /docs for Swagger UI."}
+
+
 @app.get("/", tags=["Frontend"])
 def serve_frontend():
+    """Marketing landing page. Falls back to the copilot if the page is missing."""
+    landing = _page("landing.html")
+    if landing is not None:
+        return landing
     index_file = os.path.join(static_dir, "index.html")
     if os.path.exists(index_file):
         response = FileResponse(index_file)
